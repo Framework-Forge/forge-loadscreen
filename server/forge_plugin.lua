@@ -23,6 +23,11 @@ local function canManage(source)
         or IsPlayerAceAllowed(source, 'group.admin')
 end
 
+exports('CanOpenForgeBossPanel', function(source)
+    return GetInvokingResource() == 'forge-boss' and type(source) == 'number'
+        and source > 0 and canManage(source)
+end)
+
 local function cleanString(value, fallback, maxLength)
     if value == nil then return fallback or '' end
     value = tostring(value):gsub('[%z\1-\8\11\12\14-\31]', '')

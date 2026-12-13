@@ -491,7 +491,13 @@ function Admin.OpenVisual()
     returnToMenu = false
     menus().HideContext(false)
     ForgeLoadscreenRuntime.Preview(copy(draft), true, dirty)
+    return true
 end
+
+exports('OpenAdminPanel', function()
+    if GetInvokingResource() ~= 'forge-boss' then return false end
+    return Admin.OpenVisual() == true
+end)
 
 function Admin.SavePreview(settings)
     if not previewing or type(settings) ~= 'table' or type(settings.layout) ~= 'table'

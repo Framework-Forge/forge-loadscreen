@@ -11,7 +11,7 @@ shared_scripts {
 name 'forge-loadscreen'
 description 'forge Loading Screen'
 author 'forge devs - Spacer dev / PierreMoraes'
-version '1.0.2'
+version '1.0.3'
 
 -- Load server script that sends config to the loading screen
 server_scripts {

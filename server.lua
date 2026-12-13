@@ -198,7 +198,8 @@ CreateThread(function()
     if pr_lib.addCommand then
         pr_lib.addCommand("adminloadscreen", {
             help = "Abre o editor visual da tela de carregamento",
-            -- groups = { "admin", "god" }
+            canAccess = hasConfigPermission,
+            suggestionAccess = hasConfigPermission,
         }, function(source)
             if source == 0 then
                 logWarn("[forge-loadscreen] Este comando so pode ser usado por jogadores dentro do jogo.")
@@ -214,7 +215,9 @@ CreateThread(function()
         end)
 
         pr_lib.addCommand("adminloadscreenmenu", {
-            help = "Abre o menu clássico da tela de carregamento"
+            help = "Abre o menu clássico da tela de carregamento",
+            canAccess = hasConfigPermission,
+            suggestionAccess = hasConfigPermission,
         }, function(source)
             if source ~= 0 and hasConfigPermission(source) then
                 TriggerClientEvent("forge-loadscreen:client:openAdminMenu", source, false, false, true)
@@ -223,7 +226,8 @@ CreateThread(function()
 
         pr_lib.addCommand("previewloadscreen", {
             help = "Pre-visualiza a loading screen in-game",
-            -- groups = { "admin", "god" }
+            canAccess = hasConfigPermission,
+            suggestionAccess = hasConfigPermission,
         }, function(source)
             if source == 0 then
                 logWarn("[forge-loadscreen] Este comando so pode ser usado por jogadores dentro do jogo.")
